@@ -4,7 +4,9 @@
   "description": "Digital Citizen Services & Web-to-Counter Print Desk for Ali Internet & Xerox (Puncha, Purulia)",
   "main": "server.js",
   "scripts": {
-    "start": "node server.js"
+    "start": "node server.js",
+    "check": "node --check server.js && node --check js/app.js && node --check js/counter.js && node --check js/data.js && node --check js/theme.js",
+    "test": "node --test"
   },
   "keywords": [
     "cyber-cafe",
@@ -16,7 +18,7 @@
     "digital-seva"
   ],
   "author": "Sekh Faruk Ali",
-  "license": "ISC",
+  "license": "UNLICENSED",
   "engines": {
     "node": ">=18.0.0"
   }

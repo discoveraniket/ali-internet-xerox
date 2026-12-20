@@ -9,9 +9,13 @@ const SETTINGS_FILE = path.join(__dirname, 'data', 'settings.json');
 const SESSIONS_FILE = path.join(__dirname, 'data', 'sessions.json');
 const UPLOADS_DIR = path.join(__dirname, 'uploads');
 
-// Operator Credentials (Default PIN: 7332, can be overridden by env vars)
-const COUNTER_PIN = process.env.COUNTER_PIN || '7332';
-const COUNTER_PASSWORD = process.env.COUNTER_PASSWORD || 'faruk7332';
+const COUNTER_PIN = process.env.COUNTER_PIN;
+const COUNTER_PASSWORD = process.env.COUNTER_PASSWORD;
+const COUNTER_AUTH_CONFIGURED = Boolean(COUNTER_PIN?.trim() && COUNTER_PASSWORD?.trim());
+
+if (!COUNTER_AUTH_CONFIGURED) {
+  console.warn('Counter login is disabled until COUNTER_PIN and COUNTER_PASSWORD are configured.');
+}
 
 // Ensure data directory & files exist
 if (!fs.existsSync(UPLOADS_DIR)) {
@@ -222,6 +226,12 @@ const server = http.createServer((req, res) => {
 
   // Login: POST /api/auth/login
   if (pathname === '/api/auth/login' && method === 'POST') {
+    if (!COUNTER_AUTH_CONFIGURED) {
+      res.writeHead(503, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ success: false, error: 'Counter authentication is not configured' }));
+      return;
+    }
+
     let body = '';
     req.on('data', chunk => { body += chunk; });
     req.on('end', () => {

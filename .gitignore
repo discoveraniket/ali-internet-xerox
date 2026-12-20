@@ -1,8 +1,20 @@
-# Logs
-*.log
+# Environment and secrets
+.env
+.env.*
+!.env.example
 
 # Dependencies
 node_modules/
+.venv/
+__pycache__/
 
-# Local Sessions
-data/sessions.json
+# Runtime data and customer uploads
+/data/orders.json
+/data/sessions.json
+/uploads/*
+!/uploads/.gitkeep
+
+# Logs and OS files
+*.log
+.DS_Store
+Thumbs.db
