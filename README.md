@@ -4,7 +4,9 @@
 
 A bilingual storefront and print-order desk for Ali Internet & Xerox in Puncha, Purulia. Customers can find service document checklists and send print orders online; staff manage incoming work from the counter dashboard.
 
-![Ali Internet & Xerox storefront](assets/shop-front.jpeg)
+| বাংলা | English |
+|:--:|:--:|
+| ![Bengali homepage screenshot](assets/README-home-bn.png) | ![English homepage screenshot](assets/README-home-en.png) |
 
 ## What it does
 
